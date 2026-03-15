@@ -1,0 +1,7 @@
+fanqie-clone/
+├── server.js          ← السيرفر + Telegram Bot
+├── package.json       ← المتطلبات
+├── public/
+│   ├── index.html     ← صفحة Login (مطابقة 100%)
+│   ├── vip.html       ← صفحة VIP بعد Login
+│   └── style.css      ← التصميم المتطابق

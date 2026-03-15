@@ -1,0 +1,86 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    min-height: 100vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: #fff;
+    overflow-x: hidden;
+}
+.container { 
+    background: rgba(255,255,255,0.08); 
+    backdrop-filter: blur(20px); 
+    border-radius: 25px; 
+    padding: 50px 40px; 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4); 
+    width: 90%; 
+    max-width: 420px; 
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.logo { margin-bottom: 30px; }
+.logo img { width: 140px; height: auto; border-radius: 15px; }
+h1 { 
+    font-size: 32px; 
+    background: linear-gradient(45deg, #00d4ff, #0099cc); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    margin-bottom: 15px;
+}
+.input-group { 
+    margin-bottom: 25px; 
+    position: relative; 
+}
+input { 
+    width: 100%; 
+    padding: 18px 25px; 
+    background: rgba(255,255,255,0.12); 
+    border: 2px solid rgba(255,255,255,0.15); 
+    border-radius: 15px; 
+    color: #fff; 
+    font-size: 16px; 
+    transition: all 0.4s ease; 
+    backdrop-filter: blur(10px);
+}
+input:focus { 
+    outline: none; 
+    border-color: #00d4ff; 
+    background: rgba(255,255,255,0.2); 
+    box-shadow: 0 0 30px rgba(0,212,255,0.3);
+    transform: translateY(-2px);
+}
+input::placeholder { color: rgba(255,255,255,0.5); }
+.checkbox-group { 
+    display: flex; align-items: center; 
+    justify-content: flex-start; 
+    margin: 30px 0; 
+    gap: 15px; 
+    font-size: 14px; color: rgba(255,255,255,0.8);
+}
+.checkbox-group input[type="checkbox"] { 
+    width: 20px; height: 20px; 
+    accent-color: #00d4ff; 
+    transform: scale(1.2);
+}
+.login-btn { 
+    width: 100%; 
+    padding: 18px; 
+    background: linear-gradient(45deg, #00d4ff, #0099cc); 
+    border: none; 
+    border-radius: 15px; 
+    color: #fff; 
+    font-size: 18px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.login-btn:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 15px 35px rgba(0,212,255,0.4); 
+}
+a { color: rgba(255,255,255,0.7); text-decoration: none; }
+a:hover { color: #00d4ff; }

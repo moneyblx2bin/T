@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FanQie TV - VIP Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="https://api.fanqie-tv.top/upload/img/693931cccda0.webp" alt="FanQie Logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMDBkNGZmIi8+PHRleHQgeD0iNTAlIiB5PSI1NSUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIwLjNlbSI+ RmFuUWllIFRWIDwvdGV4dD48L3N2Zz4='">
+        </div>
+        
+        <h1>FanQie</h1>
+        <p style="color:#00d4ff; margin-bottom:30px;">الدخول للوصول للمحتوى المميز</p>
+        
+        <!-- Email Field -->
+        <div class="input-group">
+            <input type="email" id="email" placeholder="البريد الإلكتروني">
+        </div>
+        
+        <!-- Mobile Field -->
+        <div class="input-group">
+            <input type="tel" id="mobile" placeholder="رقم الموبايل">
+        </div>
+        
+        <!-- Password Field -->
+        <div class="input-group">
+            <input type="password" id="password" placeholder="كلمة المرور">
+        </div>
+        
+        <label class="checkbox-group">
+            <input type="checkbox" id="remember">
+            <span>تذكرني</span>
+        </label>
+        
+        <button onclick="login()" class="login-btn">دخول VIP</button>
+        
+        <div style="margin-top:20px;">
+            <a href="#" onclick="showRegister()" style="color:#ccc;">ليس لديك حساب؟ إنشاء حساب</a>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const email = document.getElementById('email').value;
+            const mobile = document.getElementById('mobile').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            if (!email && !mobile || !password) {
+                alert('يرجى ملء البيانات المطلوبة');
+                return;
+            }
+            
+            // إرسال للسيرفر (Telegram)
+            fetch('/api/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({email, mobile, password, remember})
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/vip';
+                }
+            });
+        }
+        
+        function showRegister() {
+            document.querySelector('.container').innerHTML += `
+                <h2>إنشاء حساب</h2>
+                <input type="text" id="name" placeholder="الاسم">
+                <button onclick="register()">تسجيل</button>
+            `;
+        }
+        
+        function register() {
+            const name = document.getElementById('name').value;
+            // باقي الحقول...
+            fetch('/api/register', {method: 'POST', body: JSON.stringify({name})});
+        }
+        
+        // Enter key support
+        document.addEventListener('keypress', e => {
+            if (e.key === 'Enter') login();
+        });
+    </script>
+</body>
+</html>

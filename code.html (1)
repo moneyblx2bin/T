@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FanQie TV - VIP</title>
+    <style>
+        body { background: #000; color: #00ff00; font-family: Arial; text-align: center; padding: 100px 20px; }
+        .vip { font-size: 48px; animation: glow 2s infinite; }
+        @keyframes glow { 0%,100%{text-shadow:0 0 20px #00ff00;} 50%{text-shadow:0 0 40px #00ff00;} }
+        .content { margin-top: 50px; }
+        button { padding: 15px 30px; background: #00ff00; color: #000; border: none; border-radius: 10px; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="vip">✅ VIP مفعّل!</div>
+    <p>مرحباً بك في المحتوى المميز</p>
+    <div class="content">
+        <p>📺 جميع القنوات HD متاحة</p>
+        <p>🎥 أحدث الأفلام والمسلسلات</p>
+        <button onclick="logout()">خروج</button>
+    </div>
+    <script>function logout(){window.location='/';}</script>
+</body>
+</html>
